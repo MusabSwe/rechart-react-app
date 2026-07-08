@@ -1,20 +1,34 @@
+import BarChartComponent from "./charts/BarChartComponent";
 import LineChartComponent from "./charts/LineChartComponent"
 import PieChartComponent from "./charts/PieChartComponent"
 
+interface ISectionProps {
+  title: string;
+  children: React.ReactNode;
+}
 function App() {
 
+  const Section = ({ title, children }: ISectionProps) => (
+    <>
+      <h3>{title}</h3>
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+        {children}
+      </div>
+      <hr />
+    </>
+  )
   return (
+    // for modern samples visit https://ui.shadcn.com/charts/pie#charts
     <div style={{ padding: '0 10px 0 10px' }}>
-      <h3>Line Chart</h3>
-      <div style={{display: 'flex', justifyContent: 'center',marginBottom:'20px'}}>
+      <Section title="Line Chart">
         <LineChartComponent />
-      </div>
-      <hr />
-      <h3>Pie Chart</h3>
-      <div style={{display: 'flex', justifyContent: 'center',marginBottom:'20px'}}>
+      </Section>
+      <Section title="Pie Chart">
         <PieChartComponent />
-      </div>
-      <hr />
+      </Section>
+      <Section title="Bar Chart">
+        <BarChartComponent />
+      </Section>
     </div>
   )
 }
