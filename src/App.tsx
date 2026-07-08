@@ -1,6 +1,7 @@
 import BarChartComponent from "./charts/BarChartComponent";
 import LineChartComponent from "./charts/LineChartComponent"
 import PieChartComponent from "./charts/PieChartComponent"
+import DountChartComponent from "./DountChartComponent";
 
 interface ISectionProps {
   title: string;
@@ -28,6 +29,9 @@ function App() {
       </Section>
       <Section title="Bar Chart">
         <BarChartComponent />
+      </Section>
+      <Section title="Dount Chart">
+        <DountChartComponent />
       </Section>
     </div>
   )
